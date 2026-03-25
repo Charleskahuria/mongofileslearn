@@ -5,6 +5,7 @@ import {
   Outlet,
   Scripts,
   ScrollRestoration,
+  useNavigation,
 } from "react-router";
 
 import "./app.css";
@@ -23,6 +24,9 @@ export const links = () => [
 ];
 
 export function Layout({ children }) {
+  let navigation = useNavigation();
+
+  let isLoading = navigation.state === "loading";
   return (
     <html lang="en">
       <head>
@@ -32,6 +36,11 @@ export function Layout({ children }) {
         <Links />
       </head>
       <body>
+        {isLoading ? (
+          <div className="w-full absolute inset-0 bg-black/60 grid place-items-center">
+            <img src="/ball-triangle.svg" alt="" />
+          </div>
+        ) : null}
         {children}
         <ScrollRestoration />
         <Scripts />
